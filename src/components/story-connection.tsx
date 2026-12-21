@@ -22,7 +22,7 @@ export default function StoryConnection({
         d={path}
         className="connection-halo"
         fill="none"
-        stroke="#faf7f1"
+        stroke="#0E0F12"
         strokeWidth={selected ? 8 : 6}
         vectorEffect="non-scaling-stroke"
         pointerEvents="none"

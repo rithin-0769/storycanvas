@@ -2,6 +2,8 @@ import type { Edge, Node } from "@xyflow/react";
 
 export type EntityType = "city" | "region" | "landmark" | "faction" | "ruin" | "port" | "character";
 
+export type ActId = "inbox" | "act1" | "act2" | "act3";
+
 export type StoryNodeData = {
   label: string;
   subtitle: string;
@@ -10,6 +12,14 @@ export type StoryNodeData = {
   population?: string;
   ruler?: string;
   description?: string;
+  tags?: string[];
+  avatar?: string;
+  status?: string;
+  act?: ActId;
+  tension?: number;
+  sceneCode?: string;
+  pov?: string;
+  wordCount?: number;
   [key: string]: unknown;
 };
 
@@ -17,13 +27,13 @@ export type StoryNode = Node<StoryNodeData, "story">;
 export type StoryEdge = Edge;
 
 export const entityMeta: Record<EntityType, { label: string; color: string }> = {
-  city: { label: "City", color: "#d99a56" },
-  region: { label: "Region", color: "#8c9b73" },
-  landmark: { label: "Landmark", color: "#b47b5b" },
-  faction: { label: "Faction", color: "#88719d" },
-  ruin: { label: "Ruin", color: "#8b8278" },
-  port: { label: "Port", color: "#688c9d" },
-  character: { label: "Character", color: "#c66767" },
+  city: { label: "City", color: "#E2B86B" },
+  region: { label: "Region", color: "#6EA68A" },
+  landmark: { label: "Landmark", color: "#D46A5B" },
+  faction: { label: "Faction", color: "#6F8EB5" },
+  ruin: { label: "Ruin", color: "#9CA0AA" },
+  port: { label: "Port", color: "#6F8EB5" },
+  character: { label: "Character", color: "#D46A5B" },
 };
 
 export const starterNodes: StoryNode[] = [
@@ -38,6 +48,13 @@ export const starterNodes: StoryNode[] = [
       climate: "Temperate, ash-touched",
       population: "84,000",
       ruler: "Queen Seraphine III",
+      status: "Outlined",
+      act: "act1",
+      tension: 6,
+      sceneCode: "1.01",
+      pov: "Seraphine",
+      wordCount: 1850,
+      tags: ["Crown", "Trade Hub"],
       description: "A many-tiered capital raised around the last living ember of an ancient star.",
     },
   },
@@ -52,6 +69,13 @@ export const starterNodes: StoryNode[] = [
       climate: "Cool and mist-laden",
       population: "Unknown",
       ruler: "The Verdant Court",
+      status: "Idea",
+      act: "act1",
+      tension: 4,
+      sceneCode: "1.02",
+      pov: "Lyra",
+      wordCount: 1200,
+      tags: ["Fey", "Mystic"],
       description: "A listening forest where paths shift beneath silver leaves.",
     },
   },
@@ -66,6 +90,13 @@ export const starterNodes: StoryNode[] = [
       climate: "Alpine",
       population: "12,400",
       ruler: "Warden Kael Voss",
+      status: "Drafting",
+      act: "act2",
+      tension: 8,
+      sceneCode: "2.01",
+      pov: "Kael",
+      wordCount: 2400,
+      tags: ["Bastion", "Border"],
       description: "A black-stone fortress guarding the only pass through the northern teeth.",
     },
   },
@@ -80,6 +111,13 @@ export const starterNodes: StoryNode[] = [
       climate: "Windy and volcanic",
       population: "31,000",
       ruler: "The Salt Council",
+      status: "Outlined",
+      act: "act2",
+      tension: 7,
+      sceneCode: "2.04",
+      pov: "Seraphine",
+      wordCount: 1600,
+      tags: ["Coast", "Storms"],
       description: "A dark coast of glass beaches, lighthouse monasteries, and storm ports.",
     },
   },
@@ -94,6 +132,13 @@ export const starterNodes: StoryNode[] = [
       climate: "Dry highlands",
       population: "Uninhabited",
       ruler: "None",
+      status: "Revised",
+      act: "act3",
+      tension: 9,
+      sceneCode: "3.01",
+      pov: "Kael",
+      wordCount: 2950,
+      tags: ["Observatory", "Relic"],
       description: "Broken observatories that still turn toward constellations no longer in the sky.",
     },
   },
@@ -132,6 +177,244 @@ export const worldTemplates: WorldTemplate[] = [
   {
     id: "fantasy-realm",
     name: "Classic Fantasy Realm",
+    tagline: "A capital citadel, enchanted forest, mountain keep, and ancient ruins.",
+    accent: "#d99a56",
+    nodes: [
+      {
+        ref: "capital",
+        x: 410,
+        y: 255,
+        data: {
+          label: "Emberfall",
+          subtitle: "Capital City",
+          type: "city",
+          climate: "Temperate, ash-touched",
+          population: "84,000",
+          ruler: "Queen Seraphine III",
+          status: "Capital",
+          tags: ["Crown", "Trade Hub"],
+          description: "A many-tiered capital raised around the last living ember of an ancient star.",
+        },
+      },
+      {
+        ref: "forest",
+        x: 85,
+        y: 80,
+        data: {
+          label: "The Whisperwood",
+          subtitle: "Ancient Forest",
+          type: "region",
+          climate: "Cool and mist-laden",
+          population: "Unknown",
+          ruler: "The Verdant Court",
+          status: "Protected",
+          tags: ["Fey", "Mystic"],
+          description: "A listening forest where paths shift beneath silver leaves.",
+        },
+      },
+      {
+        ref: "keep",
+        x: 775,
+        y: 62,
+        data: {
+          label: "Ironhold",
+          subtitle: "Mountain Fortress",
+          type: "landmark",
+          climate: "Alpine",
+          population: "12,400",
+          ruler: "Warden Kael Voss",
+          status: "Fortified",
+          tags: ["Bastion", "Border"],
+          description: "A black-stone fortress guarding the only pass through the northern teeth.",
+        },
+      },
+      {
+        ref: "ruins",
+        x: 116,
+        y: 450,
+        data: {
+          label: "Starfall Ruins",
+          subtitle: "Ancient Ruins",
+          type: "ruin",
+          climate: "Dry highlands",
+          population: "Uninhabited",
+          ruler: "None",
+          status: "Abandoned",
+          tags: ["Observatory", "Relic"],
+          description: "Broken observatories that still turn toward constellations no longer in the sky.",
+        },
+      },
+    ],
+    edges: [
+      { from: "forest", to: "capital", label: "Old King's Road", animated: true },
+      { from: "keep", to: "capital", label: "Iron Road" },
+      { from: "ruins", to: "capital", label: "Pilgrim's Way" },
+    ],
+  },
+  {
+    id: "scifi-system",
+    name: "Frontier Star System",
+    tagline: "Orbital stations, asteroid belts, and rival syndicates at the rim.",
+    accent: "#60a5fa",
+    nodes: [
+      {
+        ref: "hub",
+        x: 420,
+        y: 250,
+        data: {
+          label: "Veyra Prime",
+          subtitle: "Orbital Spire",
+          type: "city",
+          climate: "Climate-Controlled",
+          population: "2.4M",
+          ruler: "Directorate Council",
+          status: "Active",
+          tags: ["Core", "Zero-G"],
+          description: "A spinning ring-city anchored above a dying blue giant.",
+        },
+      },
+      {
+        ref: "dock",
+        x: 100,
+        y: 120,
+        data: {
+          label: "Cinder Dock",
+          subtitle: "Hyperlane Port",
+          type: "port",
+          climate: "Pressurized",
+          population: "180,000",
+          ruler: "Free Pilots Guild",
+          status: "Bustling",
+          tags: ["Smugglers", "Fuel"],
+          description: "Refueling gantries and black-market hangars welded to a captured comet.",
+        },
+      },
+      {
+        ref: "syndicate",
+        x: 750,
+        y: 130,
+        data: {
+          label: "Obsidian Accord",
+          subtitle: "Shadow Syndicate",
+          type: "faction",
+          climate: "Encrypted",
+          population: "4,200",
+          ruler: "The Broker",
+          status: "Covert",
+          tags: ["Intel", "Mercenary"],
+          description: "A neural-linked guild controlling data relays across the outer rim.",
+        },
+      },
+      {
+        ref: "derelict",
+        x: 430,
+        y: 470,
+        data: {
+          label: "Ark Erebus",
+          subtitle: "Derelict Vessel",
+          type: "ruin",
+          climate: "Vacuum",
+          population: "0",
+          ruler: "None",
+          status: "Quarantined",
+          tags: ["Hazard", "Pre-Collapse"],
+          description: "A silent generation ship drifting in a slow, decaying orbit.",
+        },
+      },
+    ],
+    edges: [
+      { from: "dock", to: "hub", label: "Cargo Transit", animated: true },
+      { from: "syndicate", to: "hub", label: "Cold War" },
+      { from: "hub", to: "derelict", label: "Salvage Vector" },
+    ],
+  },
+  {
+    id: "coastal-network",
+    name: "Archipelago & Trade Sea",
+    tagline: "Island city-states, storm ports, and secret maritime pacts.",
+    accent: "#34d399",
+    nodes: [
+      {
+        ref: "port",
+        x: 380,
+        y: 250,
+        data: {
+          label: "Tidewatch",
+          subtitle: "Grand Harbor",
+          type: "port",
+          climate: "Salt-mist & temperate",
+          population: "52,000",
+          ruler: "Harbormaster Vance",
+          status: "Thriving",
+          tags: ["Naval", "Spice"],
+          description: "A terraced harbor carved into white sea cliffs, lit by green storm-lanterns.",
+        },
+      },
+      {
+        ref: "isle",
+        x: 100,
+        y: 120,
+        data: {
+          label: "The Glass Atoll",
+          subtitle: "Volcanic Archipelago",
+          type: "region",
+          climate: "Humid & stormy",
+          population: "9,500",
+          ruler: "Tidecallers",
+          status: "Volatile",
+          tags: ["Reefs", "Arcane"],
+          description: "Shifting coral rings where lightning strikes turn sand to obsidian.",
+        },
+      },
+      {
+        ref: "beacon",
+        x: 700,
+        y: 220,
+        data: {
+          label: "Sunken Lighthouse",
+          subtitle: "Tidal Landmark",
+          type: "landmark",
+          climate: "Gale winds",
+          population: "12",
+          ruler: "Keepers of the Flame",
+          status: "Active",
+          tags: ["Beacon", "Lore"],
+          description: "An ancient brass tower that rises only at low tide.",
+        },
+      },
+    ],
+    edges: [
+      { from: "isle", to: "port", label: "Spice Route", animated: true },
+      { from: "port", to: "beacon", label: "Pilgrim Ferry" },
+    ],
+  },
+];
+
+export function instantiateTemplate(template: WorldTemplate): { nodes: StoryNode[]; edges: StoryEdge[] } {
+  const seed = Date.now();
+  const idMap = new Map<string, string>();
+  const nodes: StoryNode[] = template.nodes.map((item, index) => {
+    const id = `n-${seed}-${index}`;
+    idMap.set(item.ref, id);
+    return {
+      id,
+      type: "story",
+      position: { x: item.x, y: item.y },
+      data: { ...item.data },
+    };
+  });
+  const edges: StoryEdge[] = template.edges
+    .filter((edge) => idMap.has(edge.from) && idMap.has(edge.to))
+    .map((edge, index) => ({
+      id: `e-${seed}-${index}`,
+      source: idMap.get(edge.from)!,
+      target: idMap.get(edge.to)!,
+      label: edge.label,
+      type: "storyConnection",
+      animated: edge.animated,
+    }));
+  return { nodes, edges };
+}
 
 const genreNameParts: Record<string, Record<EntityType, string[]>> = {
   "Science Fiction": {

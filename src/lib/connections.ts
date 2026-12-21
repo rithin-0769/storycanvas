@@ -1,15 +1,15 @@
 import type { StoryEdge } from "@/lib/story-data";
 
 export const connectionKinds = {
-  road: { label: "Road", color: "#87603d", dash: undefined },
-  trade: { label: "Trade route", color: "#ad5836", dash: "8 5" },
-  alliance: { label: "Alliance", color: "#4b775b", dash: undefined },
-  conflict: { label: "Conflict", color: "#b13b42", dash: "5 5" },
-  river: { label: "River", color: "#3f779e", dash: undefined },
-  border: { label: "Border", color: "#80659a", dash: "3 5" },
-  family: { label: "Family", color: "#695780", dash: "8 5" },
-  romance: { label: "Romance", color: "#b13b7e", dash: "4 4" },
-  rivalry: { label: "Rivalry", color: "#c67a31", dash: "6 6" },
+  road: { label: "Road", color: "#9CA0AA", dash: undefined },
+  trade: { label: "Trade route", color: "#E2B86B", dash: "8 5" },
+  alliance: { label: "Alliance", color: "#6EA68A", dash: undefined },
+  conflict: { label: "Conflict", color: "#D46A5B", dash: "5 5" },
+  river: { label: "River", color: "#6F8EB5", dash: undefined },
+  border: { label: "Border", color: "#9CA0AA", dash: "3 5" },
+  family: { label: "Family", color: "#E2B86B", dash: "8 5" },
+  romance: { label: "Romance", color: "#D46A5B", dash: "4 4" },
+  rivalry: { label: "Rivalry", color: "#D46A5B", dash: "6 6" },
 } as const;
 
 export type ConnectionKind = keyof typeof connectionKinds;
